@@ -8143,7 +8143,7 @@ const Q=new URLSearchParams(location.search);if(Q.get("zelda")==="1"||location.h
 (function(){const d=(typeof seoulDate==="function")?seoulDate():"";if(d<"2026-11-27")return;
 const prog=()=>{let n=0;try{n=JSON.parse(localStorage.getItem("zg_done")||"[]").length}catch(e){}return n+"/19";};
 const go=()=>{if(window.__zelda)window.__zelda();};
-const b=document.createElement("button");b.type="button";b.className="zl-btn";b.innerHTML='<span class="zl-i" aria-hidden="true">🗡️</span><span><b>ZELDA · LÖSUNG</b><small>Ocarina of Time Schritt für Schritt, mit Karten. Auch offline im Flieger</small></span><span class="zl-p">'+prog()+'</span>';b.addEventListener("click",go);
+const b=document.createElement("button");b.type="button";b.className="zl-btn";b.innerHTML='<span class="zl-i" aria-hidden="true">🗡️</span><span><b>ZELDA · TIPPS</b><small>Ocarina of Time Schritt für Schritt, mit Karten. Auch offline im Flieger</small></span><span class="zl-p">'+prog()+'</span>';b.addEventListener("click",go);
 const place=()=>{if(document.querySelector(".zl-btn"))return;const a=document.querySelector(".ha-btn")||document.querySelector(".wj-btn");const ab=document.getElementById("abschied");if(a)a.after(b);else if(ab)ab.after(b);else{const l=document.getElementById("brief")||document.getElementById("lvl");if(l)l.before(b);}};
 const dock=()=>{const g=document.querySelector(".dact-g");if(!g||g.querySelector(".zl"))return;const x=document.createElement("button");x.type="button";x.className="dact zl";x.innerHTML="<b>젤다</b><span>Zelda</span>";x.addEventListener("click",go);g.appendChild(x);};
 const run=()=>{place();dock();setTimeout(()=>{place();dock();},1300);setTimeout(()=>{dock();const p=b.querySelector(".zl-p");if(p)p.textContent=prog();},3200);};
