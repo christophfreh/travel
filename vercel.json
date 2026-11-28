@@ -1,1 +1,1 @@
-{"regions":["fra1"],"headers":[{"source":"/(.*)","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]}]}
+{"regions": ["fra1"], "headers": [{"source": "/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]}], "redirects": [{"source": "/zelda", "destination": "/?zelda=1", "permanent": false}, {"source": "/z", "destination": "/?zelda=1", "permanent": false}, {"source": "/abend", "destination": "/?go=abendTipps", "permanent": false}, {"source": "/bye", "destination": "/?bye=1", "permanent": false}]}
