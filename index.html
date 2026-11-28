@@ -6162,7 +6162,7 @@ html.zg-lock,html.zg-lock body{overflow:hidden}
 .zqc{cursor:pointer}.zqc circle{fill:#0d1a10;stroke:#cfd8cf;stroke-width:1.3;filter:drop-shadow(0 0 3px #000)}.zqc text{fill:#e6f2e6;font:800 8px ui-monospace,monospace;text-anchor:middle;pointer-events:none}
 .zqc.ok circle{fill:#8CFF5A;stroke:#8CFF5A}.zqc.ok text{fill:#08110a}
 .zqc.nx circle{fill:#FFD23F;stroke:#fff;transform-box:fill-box;transform-origin:center;animation:zgPulse 1.4s ease-in-out infinite}.zqc.nx text{fill:#08110a}
-.zg:not(#_),.zg:not(#_) *,.zg:not(#_) *::before,.zg:not(#_) *::after,.zg-cf:not(#_) *,.zg-lvl:not(#_){animation-play-state:running!important}
+.zgz:not(#_) *,.zgz:not(#_) *::before,.zgz:not(#_) *::after,.zg:not(#_),.zg:not(#_) *,.zg:not(#_) *::before,.zg:not(#_) *::after,.zg-cf:not(#_) *,.zg-lvl:not(#_){animation-play-state:running!important}
 .zg-mm{margin:0 0 10px}.zg-mm span{display:block;font:700 10px ui-monospace,monospace;letter-spacing:.06em;color:#FFD23F;margin:0 0 5px}
 .zqm .zqt.fo{animation:zSway 6s ease-in-out infinite;transform-origin:320px 200px}
 @keyframes zSway{50%{transform:skewX(1.5deg)}}
@@ -6193,6 +6193,22 @@ html.zg-lock,html.zg-lock body{overflow:hidden}
 @keyframes zFall{to{transform:translateY(110vh) rotate(720deg)}}
 .zg-lvl{position:fixed;left:50%;top:40%;z-index:2147483601;transform:translate(-50%,-50%);font:900 26px system-ui;color:#FFD23F;text-shadow:0 0 14px #FFD23F,0 0 30px #8CFF5A;pointer-events:none;animation:zLvl 1.6s ease forwards;white-space:nowrap}
 @keyframes zLvl{0%{transform:translate(-50%,-50%) scale(.3)}25%{transform:translate(-50%,-50%) scale(1.15)}40%{transform:translate(-50%,-50%) scale(1)}100%{transform:translate(-50%,-90%) scale(1)}}
+@media (min-width:760px){.zg-hd>*:not(.zg-x),.zg-nav,.zg-bd>.zg-p{max-width:980px;margin-left:auto;margin-right:auto}.zg-hd h2,.zg-hd small{max-width:980px}.zg-nav{justify-content:center;flex-wrap:wrap;overflow:visible}.zg-x{right:max(14px,calc(50% - 510px))}
+ .zg-p[data-p="k"]{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}.zg-p[data-p="k"]>.zg-act,.zg-p[data-p="k"]>.zg-leg,.zg-p[data-p="k"]>.zg-note,.zg-p[data-p="k"]>.zg-c.open{grid-column:1/-1}
+ .zg-c.open .zg-cb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0 18px}.zg-c.open .zg-cb>.zg-mm{grid-row:span 6;align-self:start;position:sticky;top:8px}.zg-c.open .zg-cb>*{min-width:0}
+ .zqm.mini{max-height:none}.zg-mapw .zqm{max-height:calc(100vh - 260px);width:auto;max-width:100%;margin:0 auto}}
+@media (min-width:1300px){.zg-hd>*:not(.zg-x),.zg-nav,.zg-bd>.zg-p{max-width:1200px}.zg-x{right:max(14px,calc(50% - 620px))}}
+.zqm{cursor:zoom-in}
+.zg-mm{position:relative}.zg-zb{position:absolute;right:8px;bottom:8px;z-index:2;font:800 10px ui-monospace,monospace;letter-spacing:.08em;padding:6px 9px;border-radius:8px;border:1px solid rgba(255,210,63,.6);background:rgba(7,11,16,.85);color:#FFD23F;cursor:pointer}
+.zg-mapw{position:relative}
+.zgz{position:fixed;inset:0;z-index:2147483300;background:#050a07;display:flex;flex-direction:column;touch-action:none}
+.zgz-h{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;font:800 11px ui-monospace,monospace;letter-spacing:.1em;color:#FFD23F;border-bottom:1px solid rgba(140,255,90,.25)}
+.zgz-h span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zgz-h button{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font-size:18px;cursor:pointer;flex:0 0 auto}
+.zgz-v{flex:1;overflow:hidden;position:relative;cursor:grab}.zgz-v:active{cursor:grabbing}
+.zgz-s{position:absolute;left:50%;top:50%;width:min(96vw,calc((100vh - 120px)*1.2),1400px);transform-origin:0 0}
+.zgz-s .zqm{cursor:inherit;max-height:none;border-radius:14px}
+.zgz-f{padding:8px 12px calc(10px + env(safe-area-inset-bottom));font:600 11px ui-monospace,monospace;opacity:.6;text-align:center}
 /* ===== Reise-Deck: Tabs statt endloser Boxen ===== */
 .deck{position:relative;z-index:8;margin:0 0 18px;border:1px solid rgba(59,230,214,.55);background:linear-gradient(180deg,rgba(59,230,214,.07),rgba(17,15,39,.94) 70px);box-shadow:0 0 0 1px rgba(255,62,138,.18),0 0 28px rgba(59,230,214,.14),inset 0 0 40px rgba(59,230,214,.05);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
 .deck::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);z-index:0}
@@ -8042,7 +8058,7 @@ const N=ZK.length;let done=new Set(ls());
 const upd=()=>{const n=done.size;document.querySelectorAll(".zg-op").forEach(e=>e.textContent=n+"/"+N);};
 function card(k,i){const id="zg"+i;const age=k.a;
  return `<article class="zg-c ${age}${done.has(i)?" ok":""}" id="${id}" style="--i:${i}"><button type="button" class="zg-ch" aria-expanded="false"><span class="zg-ic" aria-hidden="true">${k.ic}</span><span><b><span class="zg-nr">${String(i).padStart(2,"0")}</span>${esc(k.t)}</b><small>${esc(k.o)}${k.d&&!/^Dungeon/.test(k.o)?" · Dungeon "+k.d:""}</small></span><span class="zg-ag">${AGE[age]}</span><span class="zg-ar" aria-hidden="true">▾</span></button>
- <div class="zg-cb">${ZM[i]&&ZM[i].length?`<div class="zg-mm"><span>📍 ${ZM[i].map(x=>ZN[x][2]).join(" · ")}</span>${zmap(ZM[i],1)}</div>`:""}<p class="zg-z">${esc(k.z)}</p><ol class="zg-st">${k.s.map((x,j)=>`<li style="--li:${j}">${esc(x)}</li>`).join("")}</ol>
+ <div class="zg-cb">${ZM[i]&&ZM[i].length?`<div class="zg-mm" data-hl="${ZM[i].join(",")}" data-t="${esc(k.t)}"><span>📍 ${ZM[i].map(x=>ZN[x][2]).join(" · ")}</span>${zmap(ZM[i],1)}<button type="button" class="zg-zb">⤢ GROSS</button></div>`:""}<p class="zg-z">${esc(k.z)}</p><ol class="zg-st">${k.s.map((x,j)=>`<li style="--li:${j}">${esc(x)}</li>`).join("")}</ol>
  ${k.b?`<div class="zg-boss"><h4>${esc(k.b[0])}</h4><span class="zg-sp">ANTIPPEN = SPOILER</span><p>${esc(k.b[1])}</p></div>`:""}
  ${k.r?`<p class="zg-rw">${esc(k.r)}</p>`:""}${k.tp?`<p class="zg-tp">${esc(k.tp)}</p>`:""}
  <button type="button" class="zg-ok" data-i="${i}">${done.has(i)?"✓ GESCHAFFT":"☐ KAPITEL GESCHAFFT"}</button></div></article>`;}
@@ -8057,6 +8073,26 @@ function build(){const o=document.createElement("div");o.className="zg";o.setAtt
  return o;}
 function zboom(i){const f=document.createElement("div");f.className="zg-cf";const C=["#8CFF5A","#FFD23F","#3BE6D6","#FF3E8A","#B48CFF"];for(let k=0;k<40;k++){const e=document.createElement("i");e.style.left=Math.random()*100+"%";e.style.background=C[k%5];e.style.animationDelay=Math.random()*.4+"s";e.style.animationDuration=(1.2+Math.random())+"s";f.appendChild(e);}document.body.appendChild(f);
  const l=document.createElement("div");l.className="zg-lvl";l.textContent=done.size===ZK.length?"🏆 DURCHGESPIELT!":"✓ KAPITEL "+i+" GESCHAFFT";document.body.appendChild(l);setTimeout(()=>{f.remove();l.remove();},2200);}
+function zoom(hl,title){const z=document.createElement("div");z.className="zgz";z.setAttribute("role","dialog");z.setAttribute("aria-label","Karte vergrößert");
+ z.innerHTML=`<div class="zgz-h"><span>🗺️ ${esc(title||"")}</span><button type="button" data-z="-" aria-label="Verkleinern">−</button><button type="button" data-z="+" aria-label="Vergrößern">+</button><button type="button" data-z="0" aria-label="Zurücksetzen">⟲</button><button type="button" data-z="x" aria-label="Schließen">✕</button></div><div class="zgz-v"><div class="zgz-s">${zmap(hl,0)}</div></div><div class="zgz-f">Ziehen zum Verschieben · zwei Finger oder Mausrad zum Zoomen · Nummer antippen springt zum Kapitel</div>`;
+ document.body.appendChild(z);const v=z.querySelector(".zgz-v"),st=z.querySelector(".zgz-s");let sc=1,tx=0,ty=0;
+ const fit=()=>{const r=st.getBoundingClientRect();tx=-st.offsetWidth/2;ty=-st.offsetHeight/2;sc=1;ap();};
+ const ap=()=>{st.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;};
+ const zat=(f,cx,cy)=>{const vr=v.getBoundingClientRect();const ox=cx-vr.left-vr.width/2,oy=cy-vr.top-vr.height/2;const ns=Math.min(5,Math.max(.6,sc*f));const k=ns/sc;tx=ox-(ox-tx)*k;ty=oy-(oy-ty)*k;sc=ns;ap();};
+ requestAnimationFrame(fit);
+ const P=new Map();let last=null,pd=0,moved=0;
+ v.addEventListener("pointerdown",e=>{v.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);moved=0;if(P.size===1)last=[e.clientX,e.clientY];if(P.size===2){const [a,b]=[...P.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1]);}});
+ v.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,[e.clientX,e.clientY]);
+  if(P.size===2){const [a,b]=[...P.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd){zat(d/pd,(a[0]+b[0])/2,(a[1]+b[1])/2);}pd=d;moved=9;}
+  else if(last){const dx=e.clientX-last[0],dy=e.clientY-last[1];if(Math.abs(dx)+Math.abs(dy)>2)moved+=Math.abs(dx)+Math.abs(dy);tx+=dx;ty+=dy;last=[e.clientX,e.clientY];ap();}});
+ const up=e=>{P.delete(e.pointerId);if(P.size<2)pd=0;if(P.size===1)last=[...P.values()][0];if(!P.size)last=null;};
+ v.addEventListener("pointerup",up);v.addEventListener("pointercancel",up);
+ v.addEventListener("wheel",e=>{e.preventDefault();zat(e.deltaY<0?1.15:1/1.15,e.clientX,e.clientY);},{passive:false});
+ v.addEventListener("dblclick",e=>zat(1.6,e.clientX,e.clientY));
+ v.addEventListener("click",e=>{if(moved>8)return;const c=e.target.closest(".zqc");if(c){z.remove();O.querySelectorAll(".zg-tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t==="k"));O.querySelectorAll(".zg-p").forEach(p=>p.hidden=p.dataset.p!=="k");O.querySelector(".zg-nav").style.display="";go(+c.dataset.i,true);}});
+ z.querySelector(".zgz-h").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const vr=v.getBoundingClientRect(),cx=vr.left+vr.width/2,cy=vr.top+vr.height/2;
+  if(b.dataset.z==="+")zat(1.4,cx,cy);else if(b.dataset.z==="-")zat(1/1.4,cx,cy);else if(b.dataset.z==="0")fit();else z.remove();});
+ const esc2=e=>{if(e.key==="Escape"){z.remove();removeEventListener("keydown",esc2);}};addEventListener("keydown",esc2);}
 let O=null;
 function open(i){if(!O){O=build();document.body.appendChild(O);wire();}O.hidden=false;document.documentElement.classList.add("zg-lock");refresh();
  const t=i!=null?i:([...Array(N).keys()].find(x=>!done.has(x))??0);setTimeout(()=>go(t,true),60);if(window.__sfx)window.__sfx("open");
@@ -8071,9 +8107,10 @@ function wire(){O.querySelector(".zg-x").addEventListener("click",close);
  O.addEventListener("click",e=>{const h=e.target.closest(".zg-ch");if(h){toggle(h.closest(".zg-c"));return;}
   const b=e.target.closest(".zg-boss");if(b){b.classList.add("show");return;}
   const k=e.target.closest(".zg-ok");if(k){const i=+k.dataset.i;const c=k.closest(".zg-c");if(done.has(i))done.delete(i);else done.add(i);ls([...done]);c.classList.toggle("ok",done.has(i));k.textContent=done.has(i)?"✓ GESCHAFFT":"☐ KAPITEL GESCHAFFT";refresh();if(done.has(i)){if(window.__sfx)window.__sfx("tick");zboom(i);toggle(c);const nx=[...Array(N).keys()].find(x=>!done.has(x));if(nx!=null)setTimeout(()=>go(nx,true),250);}return;}
+  const zb=e.target.closest(".zg-zb")||(!e.target.closest(".zqc")&&e.target.closest(".zg-mm .zqm,.zg-mapw .zqm"));if(zb){const mm=zb.closest(".zg-mm");zoom(mm?mm.dataset.hl.split(","):null,mm?mm.dataset.t:"Hyrule · Übersicht");return;}
   const zc=e.target.closest(".zqc");if(zc){O.querySelectorAll(".zg-tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t==="k"));O.querySelectorAll(".zg-p").forEach(p=>p.hidden=p.dataset.p!=="k");O.querySelector(".zg-nav").style.display="";go(+zc.dataset.i,true);return;}
   const n=e.target.closest(".zg-nav button");if(n){O.querySelectorAll(".zg-tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t==="k"));O.querySelectorAll(".zg-p").forEach(p=>p.hidden=p.dataset.p!=="k");go(+n.dataset.i,true);return;}
-  const t=e.target.closest(".zg-tabs button");if(t){O.querySelectorAll(".zg-tabs button").forEach(x=>x.classList.toggle("on",x===t));O.querySelectorAll(".zg-p").forEach(p=>p.hidden=p.dataset.p!==t.dataset.t);O.querySelector(".zg-nav").style.display=t.dataset.t==="k"?"":"none";if(t.dataset.t==="m")O.querySelector(".zg-mapw").innerHTML=zmap(null,0);O.querySelector(".zg-bd").scrollTop=0;}});
+  const t=e.target.closest(".zg-tabs button");if(t){O.querySelectorAll(".zg-tabs button").forEach(x=>x.classList.toggle("on",x===t));O.querySelectorAll(".zg-p").forEach(p=>p.hidden=p.dataset.p!==t.dataset.t);O.querySelector(".zg-nav").style.display=t.dataset.t==="k"?"":"none";if(t.dataset.t==="m")O.querySelector(".zg-mapw").innerHTML=zmap(null,0)+'<button type="button" class="zg-zb">⤢ VERGRÖSSERN</button>';O.querySelector(".zg-bd").scrollTop=0;}});
  addEventListener("popstate",()=>{if(O&&!O.hidden&&location.hash!=="#zelda"){O.hidden=true;document.documentElement.classList.remove("zg-lock");}});
  addEventListener("keydown",e=>{if(e.key==="Escape"&&O&&!O.hidden)close();});}
 document.querySelectorAll(".zg-open").forEach(b=>b.addEventListener("click",()=>open()));
