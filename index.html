@@ -6195,7 +6195,7 @@ html.zg-lock,html.zg-lock body{overflow:hidden}
 @keyframes zLvl{0%{transform:translate(-50%,-50%) scale(.3)}25%{transform:translate(-50%,-50%) scale(1.15)}40%{transform:translate(-50%,-50%) scale(1)}100%{transform:translate(-50%,-90%) scale(1)}}
 @media (min-width:760px){.zg-hd>*:not(.zg-x),.zg-nav,.zg-bd>.zg-p{max-width:980px;margin-left:auto;margin-right:auto}.zg-hd h2,.zg-hd small{max-width:980px}.zg-nav{justify-content:center;flex-wrap:wrap;overflow:visible}.zg-x{right:max(14px,calc(50% - 510px))}
  .zg-p[data-p="k"]{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}.zg-p[data-p="k"]>.zg-act,.zg-p[data-p="k"]>.zg-leg,.zg-p[data-p="k"]>.zg-note,.zg-p[data-p="k"]>.zg-c.open{grid-column:1/-1}
- .zg-c.open .zg-cb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0 18px}.zg-c.open .zg-cb>.zg-mm{grid-row:span 6;align-self:start;position:sticky;top:8px}.zg-c.open .zg-cb>*{min-width:0}
+ .zg-c.open .zg-cb:has(.zg-mm){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0 18px;align-items:start}.zg-c.open .zg-cb:not(:has(.zg-mm)) .zg-st{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.zg-c.open .zg-cb>.zg-mm{grid-row:span 6;align-self:start;position:sticky;top:8px}.zg-c.open .zg-cb>*{min-width:0}
  .zqm.mini{max-height:none}.zg-mapw .zqm{max-height:calc(100vh - 260px);width:auto;max-width:100%;margin:0 auto}}
 @media (min-width:1300px){.zg-hd>*:not(.zg-x),.zg-nav,.zg-bd>.zg-p{max-width:1200px}.zg-x{right:max(14px,calc(50% - 620px))}}
 .zqm{cursor:zoom-in}
@@ -6209,6 +6209,15 @@ html.zg-lock,html.zg-lock body{overflow:hidden}
 .zgz-s{position:absolute;left:50%;top:50%;width:min(96vw,calc((100vh - 120px)*1.2),1400px);transform-origin:0 0}
 .zgz-s .zqm{cursor:inherit;max-height:none;border-radius:14px}
 .zgz-f{padding:8px 12px calc(10px + env(safe-area-inset-bottom));font:600 11px ui-monospace,monospace;opacity:.6;text-align:center}
+.zg-z{align-self:start}
+.zg-st li{cursor:pointer;border-radius:8px;transition:background .2s;padding-right:6px}
+.zg-st li:hover{background:rgba(255,255,255,.03)}
+.zg-st li.dn{color:rgba(234,245,234,.5)}.zg-st li.dn::before{content:"✓";background:var(--zc);color:#08110a}
+.zg-st li.dn{text-decoration:line-through;text-decoration-color:rgba(140,255,90,.5)}
+.zg-meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}.zg-meta i{font-style:normal;font:700 9px ui-monospace,monospace;letter-spacing:.06em;padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);opacity:.9}
+.zg-meta i.b{color:#ff8a9a;border-color:rgba(255,62,90,.35)}.zg-meta i.p{color:var(--zc);border-color:color-mix(in srgb,var(--zc) 40%,transparent)}
+.zg-hint{font:600 10px ui-monospace,monospace;letter-spacing:.06em;opacity:.55;margin:2px 0 6px}
+.zg-leg{margin:4px 0 10px!important}.zg-leg span{background:rgba(0,0,0,.3)}
 /* ===== Reise-Deck: Tabs statt endloser Boxen ===== */
 .deck{position:relative;z-index:8;margin:0 0 18px;border:1px solid rgba(59,230,214,.55);background:linear-gradient(180deg,rgba(59,230,214,.07),rgba(17,15,39,.94) 70px);box-shadow:0 0 0 1px rgba(255,62,138,.18),0 0 28px rgba(59,230,214,.14),inset 0 0 40px rgba(59,230,214,.05);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
 .deck::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);z-index:0}
@@ -8054,11 +8063,13 @@ function zmap(hl,mini){const nx=[...Array(ZK.length).keys()].find(x=>!done.has(x
 const KEY="zg_done",AGE={kind:"🧒 KIND",gross:"🧑 ERWACHSEN",beide:"🧒🧑 BEIDE",start:"⭐ START"};
 const ls=(v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(KEY)||"[]");localStorage.setItem(KEY,JSON.stringify(v));}catch(e){return [];}};
 const esc=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-const N=ZK.length;let done=new Set(ls());
+const N=ZK.length;let done=new Set(ls());let SD=new Set((()=>{try{return JSON.parse(localStorage.getItem("zg_steps")||"[]")}catch(e){return []}})());
+const saveSD=()=>{try{localStorage.setItem("zg_steps",JSON.stringify([...SD]))}catch(e){}};
+const stepsDone=i=>ZK[i].s.filter((_,j)=>SD.has(i+"-"+j)).length;
 const upd=()=>{const n=done.size;document.querySelectorAll(".zg-op").forEach(e=>e.textContent=n+"/"+N);};
 function card(k,i){const id="zg"+i;const age=k.a;
- return `<article class="zg-c ${age}${done.has(i)?" ok":""}" id="${id}" style="--i:${i}"><button type="button" class="zg-ch" aria-expanded="false"><span class="zg-ic" aria-hidden="true">${k.ic}</span><span><b><span class="zg-nr">${String(i).padStart(2,"0")}</span>${esc(k.t)}</b><small>${esc(k.o)}${k.d&&!/^Dungeon/.test(k.o)?" · Dungeon "+k.d:""}</small></span><span class="zg-ag">${AGE[age]}</span><span class="zg-ar" aria-hidden="true">▾</span></button>
- <div class="zg-cb">${ZM[i]&&ZM[i].length?`<div class="zg-mm" data-hl="${ZM[i].join(",")}" data-t="${esc(k.t)}"><span>📍 ${ZM[i].map(x=>ZN[x][2]).join(" · ")}</span>${zmap(ZM[i],1)}<button type="button" class="zg-zb">⤢ GROSS</button></div>`:""}<p class="zg-z">${esc(k.z)}</p><ol class="zg-st">${k.s.map((x,j)=>`<li style="--li:${j}">${esc(x)}</li>`).join("")}</ol>
+ return `<article class="zg-c ${age}${done.has(i)?" ok":""}" id="${id}" style="--i:${i}"><button type="button" class="zg-ch" aria-expanded="false"><span class="zg-ic" aria-hidden="true">${k.ic}</span><span><b><span class="zg-nr">${String(i).padStart(2,"0")}</span>${esc(k.t)}</b><small>${esc(k.o)}${k.d&&!/^Dungeon/.test(k.o)?" · Dungeon "+k.d:""}</small><span class="zg-meta"><i class="p" data-pr="${i}">${stepsDone(i)}/${k.s.length} SCHRITTE</i>${k.b?`<i class="b">💀 ${esc(k.b[0])}</i>`:""}</span></span><span class="zg-ag">${AGE[age]}</span><span class="zg-ar" aria-hidden="true">▾</span></button>
+ <div class="zg-cb">${ZM[i]&&ZM[i].length?`<div class="zg-mm" data-hl="${ZM[i].join(",")}" data-t="${esc(k.t)}"><span>📍 ${ZM[i].map(x=>ZN[x][2]).join(" · ")}</span>${zmap(ZM[i],1)}<button type="button" class="zg-zb">⤢ GROSS</button></div>`:""}<p class="zg-z">${esc(k.z)}</p><p class="zg-hint">Schritt antippen = erledigt</p><ol class="zg-st">${k.s.map((x,j)=>`<li style="--li:${j}" data-s="${i}-${j}" class="${SD.has(i+"-"+j)?"dn":""}">${esc(x)}</li>`).join("")}</ol>
  ${k.b?`<div class="zg-boss"><h4>${esc(k.b[0])}</h4><span class="zg-sp">ANTIPPEN = SPOILER</span><p>${esc(k.b[1])}</p></div>`:""}
  ${k.r?`<p class="zg-rw">${esc(k.r)}</p>`:""}${k.tp?`<p class="zg-tp">${esc(k.tp)}</p>`:""}
  <button type="button" class="zg-ok" data-i="${i}">${done.has(i)?"✓ GESCHAFFT":"☐ KAPITEL GESCHAFFT"}</button></div></article>`;}
@@ -8106,6 +8117,7 @@ function refresh(){if(!O)return;const n=done.size;O.querySelector(".zg-bar i").s
 function wire(){O.querySelector(".zg-x").addEventListener("click",close);
  O.addEventListener("click",e=>{const h=e.target.closest(".zg-ch");if(h){toggle(h.closest(".zg-c"));return;}
   const b=e.target.closest(".zg-boss");if(b){b.classList.add("show");return;}
+  const li=e.target.closest(".zg-st li");if(li){const k=li.dataset.s;if(SD.has(k))SD.delete(k);else SD.add(k);saveSD();li.classList.toggle("dn",SD.has(k));const ci=+k.split("-")[0];const pr=O.querySelector(`[data-pr="${ci}"]`);if(pr)pr.textContent=stepsDone(ci)+"/"+ZK[ci].s.length+" SCHRITTE";if(window.__sfx)window.__sfx("tick");return;}
   const k=e.target.closest(".zg-ok");if(k){const i=+k.dataset.i;const c=k.closest(".zg-c");if(done.has(i))done.delete(i);else done.add(i);ls([...done]);c.classList.toggle("ok",done.has(i));k.textContent=done.has(i)?"✓ GESCHAFFT":"☐ KAPITEL GESCHAFFT";refresh();if(done.has(i)){if(window.__sfx)window.__sfx("tick");zboom(i);toggle(c);const nx=[...Array(N).keys()].find(x=>!done.has(x));if(nx!=null)setTimeout(()=>go(nx,true),250);}return;}
   const zb=e.target.closest(".zg-zb")||(!e.target.closest(".zqc")&&e.target.closest(".zg-mm .zqm,.zg-mapw .zqm"));if(zb){const mm=zb.closest(".zg-mm");zoom(mm?mm.dataset.hl.split(","):null,mm?mm.dataset.t:"Hyrule · Übersicht");return;}
   const zc=e.target.closest(".zqc");if(zc){O.querySelectorAll(".zg-tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t==="k"));O.querySelectorAll(".zg-p").forEach(p=>p.hidden=p.dataset.p!=="k");O.querySelector(".zg-nav").style.display="";go(+zc.dataset.i,true);return;}
