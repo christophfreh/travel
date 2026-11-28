@@ -6218,6 +6218,13 @@ html.zg-lock,html.zg-lock body{overflow:hidden}
 .zg-meta i.b{color:#ff8a9a;border-color:rgba(255,62,90,.35)}.zg-meta i.p{color:var(--zc);border-color:color-mix(in srgb,var(--zc) 40%,transparent)}
 .zg-hint{font:600 10px ui-monospace,monospace;letter-spacing:.06em;opacity:.55;margin:2px 0 6px}
 .zg-leg{margin:4px 0 10px!important}.zg-leg span{background:rgba(0,0,0,.3)}
+.zl-btn{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0;padding:12px 14px;border:2px solid #8CFF5A;border-radius:14px;background:linear-gradient(110deg,rgba(140,255,90,.22),rgba(59,230,214,.12) 60%,rgba(255,210,63,.12));color:#fff;text-align:left;cursor:pointer;position:relative;overflow:hidden;box-shadow:0 0 18px -4px rgba(140,255,90,.8);animation:ootGlow 2.6s ease-in-out infinite}
+.zl-btn::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transform:skewX(-20deg);animation:atShine 4.5s ease-in-out infinite}
+.zl-btn .zl-i{font-size:28px;animation:ootSw 3.5s ease-in-out infinite;filter:drop-shadow(0 0 6px #fff)}
+.zl-btn b{display:block;font:900 15px ui-monospace,monospace;letter-spacing:.12em;color:#8CFF5A;text-shadow:0 0 10px rgba(140,255,90,.6)}
+.zl-btn small{display:block;font-size:12px;opacity:.85;margin-top:2px}
+.zl-btn .zl-p{margin-left:auto;font:800 12px ui-monospace,monospace;color:#FFD23F;border:1px solid #FFD23F;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.dact.zl b{color:#8CFF5A}
 /* ===== Reise-Deck: Tabs statt endloser Boxen ===== */
 .deck{position:relative;z-index:8;margin:0 0 18px;border:1px solid rgba(59,230,214,.55);background:linear-gradient(180deg,rgba(59,230,214,.07),rgba(17,15,39,.94) 70px);box-shadow:0 0 0 1px rgba(255,62,138,.18),0 0 28px rgba(59,230,214,.14),inset 0 0 40px rgba(59,230,214,.05);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
 .deck::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);z-index:0}
@@ -8128,6 +8135,19 @@ function wire(){O.querySelector(".zg-x").addEventListener("click",close);
 document.querySelectorAll(".zg-open").forEach(b=>b.addEventListener("click",()=>open()));
 upd();window.__zelda=open;
 const Q=new URLSearchParams(location.search);if(Q.get("zelda")==="1"||location.hash==="#zelda"){const r=()=>setTimeout(()=>open(),900);document.readyState==="complete"?r():addEventListener("load",r);}
+})();
+</script>
+<script>
+// Knopf: Zelda-Lösung (oben und in der Leiste)
+(function(){const d=(typeof seoulDate==="function")?seoulDate():"";if(d<"2026-11-27")return;
+const prog=()=>{let n=0;try{n=JSON.parse(localStorage.getItem("zg_done")||"[]").length}catch(e){}return n+"/19";};
+const go=()=>{if(window.__zelda)window.__zelda();};
+const b=document.createElement("button");b.type="button";b.className="zl-btn";b.innerHTML='<span class="zl-i" aria-hidden="true">🗡️</span><span><b>ZELDA · LÖSUNG</b><small>Ocarina of Time Schritt für Schritt, mit Karten. Auch offline im Flieger</small></span><span class="zl-p">'+prog()+'</span>';b.addEventListener("click",go);
+const place=()=>{if(document.querySelector(".zl-btn"))return;const a=document.querySelector(".ha-btn")||document.querySelector(".wj-btn");const ab=document.getElementById("abschied");if(a)a.after(b);else if(ab)ab.after(b);else{const l=document.getElementById("brief")||document.getElementById("lvl");if(l)l.before(b);}};
+const dock=()=>{const g=document.querySelector(".dact-g");if(!g||g.querySelector(".zl"))return;const x=document.createElement("button");x.type="button";x.className="dact zl";x.innerHTML="<b>젤다</b><span>Zelda</span>";x.addEventListener("click",go);g.appendChild(x);};
+const run=()=>{place();dock();setTimeout(()=>{place();dock();},1300);setTimeout(()=>{dock();const p=b.querySelector(".zl-p");if(p)p.textContent=prog();},3200);};
+document.readyState==="complete"?run():addEventListener("load",run);
+addEventListener("popstate",()=>{const p=b.querySelector(".zl-p");if(p)p.textContent=prog();});
 })();
 </script>
 </body></html>
