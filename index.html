@@ -6150,6 +6150,49 @@ html.zg-lock,html.zg-lock body{overflow:hidden}
 .zg-note{font-size:12px;opacity:.6;margin:14px 0 0}
 .zg-leg{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 4px}.zg-leg span{font:700 9px ui-monospace,monospace;padding:3px 7px;border-radius:999px;border:1px solid}
 @media (prefers-reduced-motion:reduce){.zg,.zg *{animation:none!important}}
+.zqm{width:100%;height:auto;display:block;border-radius:14px;border:1px solid rgba(140,255,90,.3);box-shadow:0 0 24px -10px rgba(140,255,90,.7)}
+.zqm.mini{max-height:150px;border-radius:10px}
+.zqt.fo{fill:#12361c}.zqt.mo{fill:#3a2a22}.zqt.la{fill:#123a5a;stroke:#3b8cff;stroke-opacity:.4}.zqt.de{fill:#4a3a1c;opacity:.75}.zqt.fi{fill:#1a2a14}
+.zqt.wa{fill:none;stroke:#3b8cff;stroke-width:3;stroke-opacity:.55;stroke-linecap:round}
+.zqrd path{stroke:rgba(255,230,180,.22);stroke-width:2;stroke-dasharray:2 4;fill:none}
+.zqroute{fill:none;stroke:#FFD23F;stroke-width:1.2;stroke-dasharray:4 7;opacity:.3;animation:atDash 1.4s linear infinite}
+.zqd{fill:#0a140d;stroke:#cfe8cf;stroke-width:1.5}.zqn.on .zqd{fill:#FFD23F;stroke:#fff}
+.zql{fill:#e6f2e6;font:700 9px system-ui,sans-serif;paint-order:stroke;stroke:#0a140d;stroke-width:3px}.zqm.mini .zql{font-size:11px}.zqn.on .zql{fill:#FFD23F}
+.zqpul{fill:none;stroke:#FFD23F;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:atPul 2s ease-out infinite}
+.zqc{cursor:pointer}.zqc circle{fill:#0d1a10;stroke:#cfd8cf;stroke-width:1.3;filter:drop-shadow(0 0 3px #000)}.zqc text{fill:#e6f2e6;font:800 8px ui-monospace,monospace;text-anchor:middle;pointer-events:none}
+.zqc.ok circle{fill:#8CFF5A;stroke:#8CFF5A}.zqc.ok text{fill:#08110a}
+.zqc.nx circle{fill:#FFD23F;stroke:#fff;transform-box:fill-box;transform-origin:center;animation:zgPulse 1.4s ease-in-out infinite}.zqc.nx text{fill:#08110a}
+.zg:not(#_),.zg:not(#_) *,.zg:not(#_) *::before,.zg:not(#_) *::after,.zg-cf:not(#_) *,.zg-lvl:not(#_){animation-play-state:running!important}
+.zg-mm{margin:0 0 10px}.zg-mm span{display:block;font:700 10px ui-monospace,monospace;letter-spacing:.06em;color:#FFD23F;margin:0 0 5px}
+.zqm .zqt.fo{animation:zSway 6s ease-in-out infinite;transform-origin:320px 200px}
+@keyframes zSway{50%{transform:skewX(1.5deg)}}
+.zqm .zqt.wa{stroke-dasharray:6 6;animation:atDash 2.2s linear infinite}
+.zqsh path{stroke:#bfe4ff;stroke-width:1.4;stroke-linecap:round;fill:none;animation:zShim 2.6s ease-in-out infinite}
+@keyframes zShim{0%,100%{transform:translateX(0);stroke-opacity:.2}50%{transform:translateX(6px);stroke-opacity:.8}}
+.zqcl ellipse{fill:rgba(230,240,255,.13)}.zqcl{animation:zCloud 26s linear infinite}.zqcl.c2{animation-duration:34s;animation-delay:-12s}
+@keyframes zCloud{from{transform:translateX(-120px)}to{transform:translateX(420px)}}
+.zqfy circle{fill:#eaffff}.zqfy circle.h{fill:rgba(160,240,255,.25);animation:atPul 1.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.zqm:not(.mini) .zqroute{stroke-dashoffset:0}
+.zqm:not(.mini) .zqn{animation:zPop .5s cubic-bezier(.3,1.6,.5,1) both}
+.zqm:not(.mini) .zqc{animation:zPop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--zi,0)*40ms + .3s)}
+.zqm .zqn,.zqm .zqc{transform-box:fill-box;transform-origin:center}
+@keyframes zPop{from{transform:scale(0)}to{transform:scale(1)}}
+.zqm.mini .zqn.on .zqd{animation:zgPulse 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.zg-nav button{animation:zNav .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--ni)*35ms)}
+@keyframes zNav{from{transform:translateY(-14px) scale(.6)}to{transform:none}}
+.zg-hd h2{background-size:200% 100%!important;background-image:linear-gradient(90deg,#8CFF5A,#FFD23F,#3BE6D6,#8CFF5A)!important;animation:ootShine 4s linear infinite}
+.zg-c.open .zg-ic{animation:atBob 2.4s ease-in-out infinite}
+.zg-c.open .zg-st li{animation:zLi .4s ease both;animation-delay:calc(var(--li)*60ms)}
+@keyframes zLi{from{transform:translateX(-12px)}to{transform:none}}
+.zg-bar i{position:relative;overflow:hidden}.zg-bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:zBarS 2s linear infinite}
+@keyframes zBarS{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.zg-boss:not(.show){animation:zBoss 2.2s ease-in-out infinite}
+@keyframes zBoss{50%{box-shadow:0 0 18px -4px rgba(255,62,90,.9)}}
+.zg-cf{position:fixed;inset:0;pointer-events:none;z-index:2147483600}
+.zg-cf i{position:absolute;top:-10px;width:8px;height:12px;border-radius:2px;animation:zFall 1.6s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes zFall{to{transform:translateY(110vh) rotate(720deg)}}
+.zg-lvl{position:fixed;left:50%;top:40%;z-index:2147483601;transform:translate(-50%,-50%);font:900 26px system-ui;color:#FFD23F;text-shadow:0 0 14px #FFD23F,0 0 30px #8CFF5A;pointer-events:none;animation:zLvl 1.6s ease forwards;white-space:nowrap}
+@keyframes zLvl{0%{transform:translate(-50%,-50%) scale(.3)}25%{transform:translate(-50%,-50%) scale(1.15)}40%{transform:translate(-50%,-50%) scale(1)}100%{transform:translate(-50%,-90%) scale(1)}}
 /* ===== Reise-Deck: Tabs statt endloser Boxen ===== */
 .deck{position:relative;z-index:8;margin:0 0 18px;border:1px solid rgba(59,230,214,.55);background:linear-gradient(180deg,rgba(59,230,214,.07),rgba(17,15,39,.94) 70px);box-shadow:0 0 0 1px rgba(255,62,138,.18),0 0 28px rgba(59,230,214,.14),inset 0 0 40px rgba(59,230,214,.05);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
 .deck::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);z-index:0}
@@ -7909,6 +7952,30 @@ tp:"Vor dem Turm alle Flaschen mit Feen füllen. Das ist kein Schummeln."}
 ];
 const ZS=[["🎵","Zeldas Wiegenlied","Schlossgarten"],["🐴","Eponas Lied","Lon-Lon-Farm"],["🌿","Salias Lied","Heilige Lichtung"],["☀️","Hymne der Sonne","Königsgrab, Friedhof"],["⏳","Lied der Zeit","Schlossgraben"],["🌪️","Sturmlied","Windmühle"],["🍃","Menuett des Waldes","Heilige Lichtung"],["🔥","Bolero des Feuers","Todeskrater"],["💧","Serenade des Wassers","Eishöhle"],["🌑","Nocturne des Schattens","Kakariko"],["🏜️","Requiem der Geister","Wüstenkoloss"],["✨","Prélude des Lichts","Zeitentempel"]];
 
+const ZN={K:[300,222,"Kokiri-Wald"],W:[326,160,"Heilige Lichtung"],F:[192,168,"Hyrule-Feld"],L:[196,206,"Lon-Lon-Farm"],S:[186,84,"Markt & Schloss"],D:[262,104,"Kakariko"],B:[262,34,"Todesberg"],Z:[332,78,"Zoras Reich"],H:[166,270,"Hylia-See"],G:[84,170,"Gerudo-Tal"],X:[30,90,"Wüste"]};
+const ZP=[null,"K","K","S","W","B","B","Z","Z","S","D","W","B","Z","H","D","D","X","S"];
+const ZM=[[],["K"],["K"],["F","L","S"],["W","D"],["B"],["B"],["Z","H"],["Z"],["S"],["D","L","W"],["W"],["B"],["Z"],["H"],["D"],["D"],["G","X"],["S"]];
+const ZR=[["K","F"],["W","K"],["F","S"],["F","L"],["F","D"],["D","B"],["F","Z"],["Z","D"],["F","H"],["F","G"],["G","X"]];
+function zmap(hl,mini){const nx=[...Array(ZK.length).keys()].find(x=>!done.has(x));
+ let g=`<svg class="zqm${mini?" mini":""}" viewBox="0 0 360 300" role="img" aria-label="Schematische Übersichtskarte"><defs><radialGradient id="zmG${mini?1:0}"><stop offset="0" stop-color="#FFD23F" stop-opacity=".45"/><stop offset="1" stop-color="#FFD23F" stop-opacity="0"/></radialGradient></defs>
+ <rect width="360" height="300" rx="14" fill="#0a140d"/>
+ <path class="zqt fo" d="M270 190 Q300 170 350 140 L356 250 Q320 262 280 250 Z"/>
+ <path class="zqt mo" d="M215 50 L262 4 L312 50 Q285 62 240 60 Z"/>
+ <path class="zqt mo" d="M300 40 L330 18 L356 40 L356 96 Q336 100 306 84 Z" style="opacity:.55"/>
+ <ellipse class="zqt la" cx="166" cy="272" rx="44" ry="22"/>
+ <path class="zqt de" d="M4 40 Q50 30 70 60 L100 150 Q60 200 4 200 Z"/>
+ <path class="zqt wa" d="M332 78 Q300 120 262 150 Q230 190 206 230 Q190 255 170 262"/>
+ <path class="zqt fi" d="M110 120 Q190 100 250 130 Q260 200 200 236 Q130 230 110 170 Z"/>
+ <g class="zqsh"><path d="M140 268 h14 M168 276 h10 M180 264 h12" /></g>
+ <g class="zqcl"><ellipse cx="60" cy="30" rx="26" ry="8"/><ellipse cx="78" cy="26" rx="16" ry="7"/></g><g class="zqcl c2"><ellipse cx="220" cy="140" rx="22" ry="7"/><ellipse cx="236" cy="136" rx="13" ry="6"/></g>
+ <g class="zqrd">${ZR.map(([a,b])=>`<path d="M${ZN[a][0]} ${ZN[a][1]} L${ZN[b][0]} ${ZN[b][1]}"/>`).join("")}</g>`;
+ if(!mini){const pts=ZP.slice(1).map(k=>ZN[k]);g+=`<path class="zqroute" d="M${pts.map(p=>p[0]+" "+p[1]).join(" L")}"/>`;}
+ Object.entries(ZN).forEach(([k,[x,y,n]])=>{const on=hl&&hl.includes(k);g+=`<g class="zqn${on?" on":""}">${on?`<circle cx="${x}" cy="${y}" r="26" fill="url(#zmG${mini?1:0})"/><circle class="zqpul" cx="${x}" cy="${y}" r="10"/>`:""}<circle cx="${x}" cy="${y}" r="${on?8:5}" class="zqd"/><text x="${y<60&&!mini?x-12:x}" y="${y<60&&!mini?y+4:y+(y>250?-12:18)}" class="zql" text-anchor="${y<60&&!mini?"end":x<60?"start":x>320?"end":"middle"}">${n}</text></g>`;});
+ if(!mini){const by={};ZP.forEach((k,i)=>{if(k)(by[k]=by[k]||[]).push(i);});
+  Object.entries(by).forEach(([k,arr])=>{const [x,y]=ZN[k];arr.forEach((i,j)=>{const w=(arr.length-1)*17;let bx=x-w/2;if(bx<10)bx=10;if(bx+w>350)bx=350-w;const cx=bx+j*17,cy=y<60?y+33:(y>250?y-28:y-17);
+   g+=`<g class="zqc${done.has(i)?" ok":""}${i===nx?" nx":""}" style="--zi:${i}" data-i="${i}" tabindex="0" role="button" aria-label="Kapitel ${i}: ${ZK[i].t}"><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="8"/><text x="${cx.toFixed(1)}" y="${(cy+3.3).toFixed(1)}">${i}</text></g>`;});});}
+ if(!mini)g+=`<g class="zqfy"><circle r="3.2"/><circle r="7" class="h"/><animateMotion dur="14s" repeatCount="indefinite" path="M300 222 C330 170 330 140 326 160 S220 60 186 84 S250 120 262 34 S340 60 332 78 S180 300 166 270 S70 200 84 170 S20 100 30 90 S150 160 192 168 Z"/></g>`;
+ return g+`</svg>`;}
 const KEY="zg_done",AGE={kind:"🧒 KIND",gross:"🧑 ERWACHSEN",beide:"🧒🧑 BEIDE",start:"⭐ START"};
 const ls=(v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(KEY)||"[]");localStorage.setItem(KEY,JSON.stringify(v));}catch(e){return [];}};
 const esc=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
@@ -7916,19 +7983,21 @@ const N=ZK.length;let done=new Set(ls());
 const upd=()=>{const n=done.size;document.querySelectorAll(".zg-op").forEach(e=>e.textContent=n+"/"+N);};
 function card(k,i){const id="zg"+i;const age=k.a;
  return `<article class="zg-c ${age}${done.has(i)?" ok":""}" id="${id}" style="--i:${i}"><button type="button" class="zg-ch" aria-expanded="false"><span class="zg-ic" aria-hidden="true">${k.ic}</span><span><b><span class="zg-nr">${String(i).padStart(2,"0")}</span>${esc(k.t)}</b><small>${esc(k.o)}${k.d&&!/^Dungeon/.test(k.o)?" · Dungeon "+k.d:""}</small></span><span class="zg-ag">${AGE[age]}</span><span class="zg-ar" aria-hidden="true">▾</span></button>
- <div class="zg-cb"><p class="zg-z">${esc(k.z)}</p><ol class="zg-st">${k.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+ <div class="zg-cb">${ZM[i]&&ZM[i].length?`<div class="zg-mm"><span>📍 ${ZM[i].map(x=>ZN[x][2]).join(" · ")}</span>${zmap(ZM[i],1)}</div>`:""}<p class="zg-z">${esc(k.z)}</p><ol class="zg-st">${k.s.map((x,j)=>`<li style="--li:${j}">${esc(x)}</li>`).join("")}</ol>
  ${k.b?`<div class="zg-boss"><h4>${esc(k.b[0])}</h4><span class="zg-sp">ANTIPPEN = SPOILER</span><p>${esc(k.b[1])}</p></div>`:""}
  ${k.r?`<p class="zg-rw">${esc(k.r)}</p>`:""}${k.tp?`<p class="zg-tp">${esc(k.tp)}</p>`:""}
  <button type="button" class="zg-ok" data-i="${i}">${done.has(i)?"✓ GESCHAFFT":"☐ KAPITEL GESCHAFFT"}</button></div></article>`;}
 function build(){const o=document.createElement("div");o.className="zg";o.setAttribute("role","dialog");o.setAttribute("aria-label","Zelda Komplettlösung");
  let body="",act="";ZK.forEach((k,i)=>{const A=k.a==="start"?"VORBEREITUNG":(k.a==="kind"&&i<10?"AKT 1 · KINDHEIT":(i>=10?"AKT 2 · SIEBEN JAHRE SPÄTER":""));if(A&&A!==act){act=A;body+=`<h3 class="zg-act">${A}</h3>`;}body+=card(k,i);});
  o.innerHTML=`<div class="zg-hd"><h2>Ocarina of Time · Lösung</h2><small>NACH KAPITELN · FÜR DAS ERSTE MAL · SWITCH 2</small><button type="button" class="zg-x" aria-label="Schließen">✕</button>
- <div class="zg-bar"><i></i></div><div class="zg-tabs"><button type="button" class="on" data-t="k">📖 KAPITEL</button><button type="button" data-t="l">🎵 LIEDER</button><button type="button" data-t="s">💎 SAMMELN</button></div></div>
- <nav class="zg-nav" aria-label="Kapitel">${ZK.map((k,i)=>`<button type="button" data-i="${i}" title="${esc(k.t)}">${k.ic}</button>`).join("")}</nav>
+ <div class="zg-bar"><i></i></div><div class="zg-tabs"><button type="button" class="on" data-t="k">📖 KAPITEL</button><button type="button" data-t="m">🗺️ KARTE</button><button type="button" data-t="l">🎵 LIEDER</button><button type="button" data-t="s">💎 SAMMELN</button></div></div>
+ <nav class="zg-nav" aria-label="Kapitel">${ZK.map((k,i)=>`<button type="button" data-i="${i}" style="--ni:${i}" title="${esc(k.t)}">${k.ic}</button>`).join("")}</nav>
  <div class="zg-bd"><div class="zg-p" data-p="k"><div class="zg-leg"><span style="color:#3BE6D6">🧒 KIND</span><span style="color:#FF7A3B">🧑 ERWACHSEN</span><span style="color:#B48CFF">🧒🧑 BEIDE</span></div>${body}<p class="zg-note">Eigene Zusammenfassung, geschrieben nach dem Original. Das Remake hat dieselben Dungeons, kann aber bei Details (Truhen, Rätselwege) abweichen. Im Zweifel hilft der Questlog im Spielmenü oder die Gameswelt-Lösung.</p></div>
- <div class="zg-p" data-p="l" hidden><h3 class="zg-act">ALLE 12 LIEDER</h3><div class="zg-songs">${ZS.map(x=>`<div class="zg-song"><i aria-hidden="true">${x[0]}</i><b>${esc(x[1])}</b><small>${esc(x[2])}</small></div>`).join("")}</div><p class="zg-note">Die sechs Lieder in der zweiten Hälfte (Wald bis Licht) sind Teleport-Lieder: spielen und du landest beim jeweiligen Tempel.</p></div>
+ <div class="zg-p" data-p="m" hidden><h3 class="zg-act">HYRULE · ÜBERSICHT</h3><div class="zg-mapw"></div><div class="zg-leg" style="margin-top:8px"><span style="color:#8CFF5A">● GESCHAFFT</span><span style="color:#FFD23F">● ALS NÄCHSTES</span><span style="color:#cfd8cf">● NOCH OFFEN</span></div><p class="zg-note">Schematisch, nicht maßstabsgetreu. Die gestrichelte Linie ist dein Weg durchs Spiel. Nummer antippen springt zum Kapitel.</p></div><div class="zg-p" data-p="l" hidden><h3 class="zg-act">ALLE 12 LIEDER</h3><div class="zg-songs">${ZS.map(x=>`<div class="zg-song"><i aria-hidden="true">${x[0]}</i><b>${esc(x[1])}</b><small>${esc(x[2])}</small></div>`).join("")}</div><p class="zg-note">Die sechs Lieder in der zweiten Hälfte (Wald bis Licht) sind Teleport-Lieder: spielen und du landest beim jeweiligen Tempel.</p></div>
  <div class="zg-p" data-p="s" hidden><h3 class="zg-act">WAS ES ZU SAMMELN GIBT</h3><div class="zg-col"><div><b>36</b><span>Herzteile<br>4 = ein Herz</span></div><div><b>100</b><span>Goldene Skulltulas<br>nachts, klopfendes Geräusch</span></div><div><b>4</b><span>Flaschen<br>für Feen & Tränke</span></div><div><b>8</b><span>Herzcontainer<br>einer pro Boss</span></div></div><p class="zg-tp">Skulltulas bringen im Haus in Kakariko Belohnungen, schon ab 10 Stück. Nebenbei mitnehmen reicht.</p></div></div>`;
  return o;}
+function zboom(i){const f=document.createElement("div");f.className="zg-cf";const C=["#8CFF5A","#FFD23F","#3BE6D6","#FF3E8A","#B48CFF"];for(let k=0;k<40;k++){const e=document.createElement("i");e.style.left=Math.random()*100+"%";e.style.background=C[k%5];e.style.animationDelay=Math.random()*.4+"s";e.style.animationDuration=(1.2+Math.random())+"s";f.appendChild(e);}document.body.appendChild(f);
+ const l=document.createElement("div");l.className="zg-lvl";l.textContent=done.size===ZK.length?"🏆 DURCHGESPIELT!":"✓ KAPITEL "+i+" GESCHAFFT";document.body.appendChild(l);setTimeout(()=>{f.remove();l.remove();},2200);}
 let O=null;
 function open(i){if(!O){O=build();document.body.appendChild(O);wire();}O.hidden=false;document.documentElement.classList.add("zg-lock");refresh();
  const t=i!=null?i:([...Array(N).keys()].find(x=>!done.has(x))??0);setTimeout(()=>go(t,true),60);if(window.__sfx)window.__sfx("open");
@@ -7942,9 +8011,10 @@ function refresh(){if(!O)return;const n=done.size;O.querySelector(".zg-bar i").s
 function wire(){O.querySelector(".zg-x").addEventListener("click",close);
  O.addEventListener("click",e=>{const h=e.target.closest(".zg-ch");if(h){toggle(h.closest(".zg-c"));return;}
   const b=e.target.closest(".zg-boss");if(b){b.classList.add("show");return;}
-  const k=e.target.closest(".zg-ok");if(k){const i=+k.dataset.i;const c=k.closest(".zg-c");if(done.has(i))done.delete(i);else done.add(i);ls([...done]);c.classList.toggle("ok",done.has(i));k.textContent=done.has(i)?"✓ GESCHAFFT":"☐ KAPITEL GESCHAFFT";refresh();if(done.has(i)){if(window.__sfx)window.__sfx("tick");toggle(c);const nx=[...Array(N).keys()].find(x=>!done.has(x));if(nx!=null)setTimeout(()=>go(nx,true),250);}return;}
+  const k=e.target.closest(".zg-ok");if(k){const i=+k.dataset.i;const c=k.closest(".zg-c");if(done.has(i))done.delete(i);else done.add(i);ls([...done]);c.classList.toggle("ok",done.has(i));k.textContent=done.has(i)?"✓ GESCHAFFT":"☐ KAPITEL GESCHAFFT";refresh();if(done.has(i)){if(window.__sfx)window.__sfx("tick");zboom(i);toggle(c);const nx=[...Array(N).keys()].find(x=>!done.has(x));if(nx!=null)setTimeout(()=>go(nx,true),250);}return;}
+  const zc=e.target.closest(".zqc");if(zc){O.querySelectorAll(".zg-tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t==="k"));O.querySelectorAll(".zg-p").forEach(p=>p.hidden=p.dataset.p!=="k");O.querySelector(".zg-nav").style.display="";go(+zc.dataset.i,true);return;}
   const n=e.target.closest(".zg-nav button");if(n){O.querySelectorAll(".zg-tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t==="k"));O.querySelectorAll(".zg-p").forEach(p=>p.hidden=p.dataset.p!=="k");go(+n.dataset.i,true);return;}
-  const t=e.target.closest(".zg-tabs button");if(t){O.querySelectorAll(".zg-tabs button").forEach(x=>x.classList.toggle("on",x===t));O.querySelectorAll(".zg-p").forEach(p=>p.hidden=p.dataset.p!==t.dataset.t);O.querySelector(".zg-nav").style.display=t.dataset.t==="k"?"":"none";O.querySelector(".zg-bd").scrollTop=0;}});
+  const t=e.target.closest(".zg-tabs button");if(t){O.querySelectorAll(".zg-tabs button").forEach(x=>x.classList.toggle("on",x===t));O.querySelectorAll(".zg-p").forEach(p=>p.hidden=p.dataset.p!==t.dataset.t);O.querySelector(".zg-nav").style.display=t.dataset.t==="k"?"":"none";if(t.dataset.t==="m")O.querySelector(".zg-mapw").innerHTML=zmap(null,0);O.querySelector(".zg-bd").scrollTop=0;}});
  addEventListener("popstate",()=>{if(O&&!O.hidden&&location.hash!=="#zelda"){O.hidden=true;document.documentElement.classList.remove("zg-lock");}});
  addEventListener("keydown",e=>{if(e.key==="Escape"&&O&&!O.hidden)close();});}
 document.querySelectorAll(".zg-open").forEach(b=>b.addEventListener("click",()=>open()));
